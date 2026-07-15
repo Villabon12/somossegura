@@ -1,0 +1,29 @@
+# .htaccess en la raíz del proyecto
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirigir todas las solicitudes a la carpeta /public sin mostrarlo en la URL
+    RewriteCond %{REQUEST_URI} !^/public/ [NC]
+    RewriteRule ^(.*)$ public/$1 [L]
+    # Redirigir sin www
+    RewriteCond %{HTTP_HOST} ^casamume\.com$ [NC]
+    RewriteRule ^(.*)$ https://www.casamume.com/$1 [L,R=301]
+</IfModule>
+
+# Protección de archivos sensibles
+<Files .*>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</Files>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php81” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php81___lsphp .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
